@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kalkulator Sederhana</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+        font-family: Arial, sans-serif;
+      }
+      .calculator {
+        background: #fff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 13px 20px 10px rgba(0, 0, 0, 0.3);
+        width: 260px;
+      }
+      .display {
+        width: 100%;
+        height: 50px;
+        font-size: 24px;
+        text-align: right;
+        margin-bottom: 15px;
+        margin-left: -10px;
+        padding: 10px;
+        border: none;
+        background: #eee;
+        border-radius: 8px;
+      }
+      .buttons {
+        display: grid;
+        /* untuk membuat 4 kolom sama lebar untuk tombol Mempermudah membuat layout kalkulator yang rapi dan simetris*/
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      button {
+        padding: 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 5px 7px 4px rgba(0, 0, 0, 0.2);
+        background: #d9d9d9;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      button:hover {
+        background: #bfbfbf;
+      }
+      .operator {
+        background: #ff9500;
+        color: white;
+      }
+      .operator:hover {
+        background: #e08900;
+      }
+
+      /* .cursor{
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        background: black;
+        margin-left: 5px;
+        animation: blink 0.7s step-end infinite;
+      }
+
+      @keyframes blink {
+        from,
+        to {
+          background: transparent;
+        }
+        50% {
+          background: black;
+        }
+      } */
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" class="display" disabled />
+      <!-- <span id="cursor">0</span><span class="cursor"></span> -->
+      <div class="buttons">
+        <button onclick="clearDisplay()">C</button>
+        <!-- append untuk menaruh tombol yg di tekan ke layar -->
+        <!-- contoh nya kalau menekan tombol X akan memunculkan * untuk menentukan bahwa angka itu akan di kali kan-->
+        <button onclick="append('/')">/</button>
+        <button onclick="append('*')">x</button>
+        <button onclick="backspace()">⌫</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('-')">-</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button style="grid-row: span 2" class="operator" onclick="calculate()">
+          =
+        </button>
+
+        <!-- style="grid-column: span 2" untuk membuat button angka 0 nya 2 kali lipat ukuran button lain -->
+        <button onclick="append('0')" style="grid-column: span 2">0</button>
+        <button onclick="append('.')">.</button>
+      </div>
+    </div>
+
+    <script>
+      /* untuk mengambil elemen tampilan (layar kalkulator) */
+      let display = document.getElementById("display");
+      // const output = document.getElementById("output");
+
+      /* fungsi untuk menambahkan nilai ke tampilan */
+      function append(value) {
+        // value adalah nilai yang dikirim dari tombol yang diklik
+        display.value += value; // tambahkan nilai ke tampilan
+      }
+
+      /* fungsi untuk menghapus tampilan */
+      function clearDisplay() {
+        display.value = ""; // untuk mengosongkan tampilan
+      }
+
+      /* fungsi untuk menghapus karakter terakhir dari tampilan */
+      function backspace() {
+        /* slice(0, -1) artinya ambil dari index 0 sampai sebelum karakter terakhir. Misal layar 123 → klik backspace → jadi 12.*/
+        display.value = display.value.slice(0, -1);
+      }
+
+      /* fungsi untuk menghitung hasil dari ekspresi yang ada di tampilan */
+      function calculate() {
+        try {
+          display.value = eval(display.value); // eval() untuk mengevaluasi string sebagai kode JavaScript
+          // kalau ada error (misal input tidak valid), tampilkan "Error" di layar
+        } catch {
+          display.value = "Error";
+        }
+      }
+
+      // untuk bisa menekan tombol di keyboard
+      document.addEventListener("keydown", function (event) {
+        console.log("kamu menekan tombol:", event.key); // untuk debugging, lihat di console browser
+        const key = event.key; // untuk menyimpan tombol yang ditekan
+
+        // isNan artinya "is Not a Number" (bukan angka)
+        // jadi kode ini yg memeriksa apakah yg di tekan itu angka atau huruf
+        // kalau dia angka bernilai false = true
+        // kalau dia huruf bernilai true = false
+        if (!isNaN(key) || ["+", "-", "*", "/", "."].includes(key)) {
+          // kalau angka atau operator berkonndisi benar maka tambah ke layar
+          display.value += key;
+        } else if (key === "Enter") {
+          // kalau tekan Enter → hitung hasil
+          calculate();
+        } else if (key === "Backspace") {
+          // kalau tekan Backspace → hapus 1 karakter
+          backspace();
+        } else if (key === "Escape") {
+          // kalau tekan Esc → clear
+          clearDisplay();
+        }
+      });
+    </script>
+  </body>
+</html>
